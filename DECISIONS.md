@@ -40,13 +40,13 @@ New entries are added at the bottom.
 - **Decision:** run `prepare_data.py` with 100 tasks and 20 practice tasks (seed 42 unchanged). The practice set stays at 20 tasks, and the test set grows from 30 to 80 tasks.
 - **Alternatives:** keep 50 tasks; 80 tasks; all 1000 tasks.
 - **Reason:** pitch feedback: increase the number of tasks, because with 30 test tasks a small difference may be chance. The test set matters most for the final comparison, so that is where the extra tasks go. All 1000 tasks would need too many runs: every scripted run counts against my Copilot allowance.
-- **Pull request:** #
+- **Pull request:** #1
 
 ### D6. Repeat the Ask-mode baseline in agent mode
 - **Decision:** run both conditions, with and without the skill, in a mode where the agent can read files (agent mode). The run without the skill is repeated in that mode, including pilot task t001. The Ask-mode pilot stays in the repository as the Phase 1 pilot, but is not used in the results.
 - **Alternatives:** keep the Ask-mode pilot as the baseline.
 - **Reason:** pitch feedback: redo the run that was done in Ask mode. A skill can only load when the agent can read files, and a fair comparison needs the same mode in both conditions.
-- **Pull request:** #
+- **Pull request:** #1
 
 <!-- Template for a new entry (this comment does not show on GitHub):
 
