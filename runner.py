@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 
@@ -168,8 +169,76 @@ def clean_text(text):
     return ANSI_CODES.sub("", text or "")
 
 
-def find_model(text):
-    """Read the selected model name from Copilot's output."""
+def model_from_usage(path):
+    """Read model names from Copilot's usage file."""
+    if not path.is_file():
+        return None
+    try:
+        usage = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"Warning: could not read model usage from {path}: {error}", file=sys.stderr)
+        return None
+
+    if not isinstance(usage, dict):
+        return None
+
+    names = []
+    provider_metrics = usage.get("providerModelMetrics")
+    if isinstance(provider_metrics, list):
+        for item in provider_metrics:
+            if not isinstance(item, dict):
+                continue
+            name = item.get("modelDisplayName") or item.get("modelId")
+            if isinstance(name, str):
+                names.append(name)
+        if names:
+            return ", ".join(dict.fromkeys(names))
+
+    metrics = usage.get("modelMetrics")
+    if isinstance(metrics, dict):
+        for key, values in metrics.items():
+            if isinstance(values, dict):
+                name = next(
+                    (
+                        values[field]
+                        for field in ("model", "modelName", "modelId", "name")
+                        if isinstance(values.get(field), str)
+                    ),
+                    None,
+                )
+                if name:
+                    names.append(name)
+                elif key not in {"total", "unknown"}:
+                    names.append(key)
+            elif key.lower() in {"model", "modelname", "modelid"} and isinstance(
+                values, str
+            ):
+                names.append(values)
+    elif isinstance(metrics, list):
+        for values in metrics:
+            if isinstance(values, dict):
+                name = next(
+                    (
+                        values[field]
+                        for field in ("model", "modelName", "modelId", "name")
+                        if isinstance(values.get(field), str)
+                    ),
+                    None,
+                )
+                if name:
+                    names.append(name)
+
+    unique_names = list(dict.fromkeys(names))
+    return ", ".join(unique_names) if unique_names else None
+
+
+def find_model(text, usage_path=None):
+    """Read the model name from usage data or the CLI output."""
+    if usage_path is not None:
+        model = model_from_usage(usage_path)
+        if model:
+            return model
+
     patterns = (
         r"Copilot Fusion selected\s+(.+?)\s+because",
         r"^\s*Model:\s*(.+?)\s*$",
@@ -205,10 +274,42 @@ def get_reply(stdout):
     return "\n".join(lines).strip("\n")
 
 
-def run_task(task, condition, skill_path):
+def save_log(
+    split, condition, task_id, model, seconds, exit_code, stdout, stderr, usage
+):
+    """Append the full output to one log file for this task."""
+    log_path = ROOT / "logs" / f"{split}_{condition}_{task_id}.txt"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    with log_path.open("a", encoding="utf-8", newline="\n") as output:
+        if log_path.stat().st_size:
+            output.write("\n")
+        output.write(
+            f"=== {datetime.now().astimezone().isoformat(timespec='seconds')} "
+            f"| {seconds:.2f}s | exit {exit_code} | model {model} ===\n"
+        )
+        for label, text in (
+            ("stdout", stdout),
+            ("stderr", stderr),
+            ("usage JSON", usage),
+        ):
+            output.write(f"\n--- {label} ---\n")
+            output.write(text if text else "(empty)\n")
+            if text and not text.endswith("\n"):
+                output.write("\n")
+
+
+def run_task(task, split, condition, skill_path):
     """Run one task and return its saved fields."""
     folder = make_task_folder(condition, task["id"], skill_path)
-    command = ["copilot", "-p", task["prompt"], "--deny-tool=url"]
+    usage_path = folder / ".copilot-usage.json"
+    command = [
+        "copilot",
+        "-p",
+        task["prompt"],
+        "--deny-tool=url",
+        "--usage-output-file",
+        str(usage_path),
+    ]
     start = time.monotonic()
     exit_code = 127
     stdout = ""
@@ -238,10 +339,36 @@ def run_task(task, condition, skill_path):
         stderr = str(error)
 
     seconds = round(time.monotonic() - start, 2)
+    model = find_model(stdout + "\n" + stderr, usage_path)
+    usage = ""
+    if usage_path.is_file():
+        try:
+            usage = usage_path.read_text(encoding="utf-8")
+        except OSError as error:
+            print(
+                f"Warning: could not read usage output {usage_path}: {error}",
+                file=sys.stderr,
+            )
+    save_log(
+        split,
+        condition,
+        task["id"],
+        model,
+        seconds,
+        exit_code,
+        stdout,
+        stderr,
+        usage,
+    )
+    try:
+        usage_path.unlink()
+    except FileNotFoundError:
+        pass
+
     return {
         "id": task["id"],
         "condition": condition,
-        "model": find_model(stdout + "\n" + stderr),
+        "model": model,
         "response": get_reply(stdout),
         "seconds": seconds,
         "exit_code": exit_code,
@@ -284,7 +411,7 @@ def main():
                 if task["id"] in saved_ids:
                     print(f"{task['id']}: skipped (already saved)", flush=True)
                     continue
-                result = run_task(task, args.condition, skill_path)
+                result = run_task(task, args.split, args.condition, skill_path)
                 output.write(json.dumps(result, ensure_ascii=False) + "\n")
                 output.flush()
                 os.fsync(output.fileno())

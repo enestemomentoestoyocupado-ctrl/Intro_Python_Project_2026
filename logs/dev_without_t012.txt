@@ -1,0 +1,161 @@
+=== 2026-12-03T19:41:21+01:00 | 13.76s | exit 0 | model GPT-6 Luna ===
+
+--- stdout ---
+- **AV:L** — Requires local access to trigger the affected driver path.
+- **AC:H** — Exploitation depends on an allocation failure occurring.
+- **PR:L** — Assumes a local user can trigger the relevant operation.
+- **UI:N** — No separate user action is required.
+- **S:U** — The vulnerability affects the kernel’s own security authority.
+- **C:H / I:H / A:H** — A kernel use-after-free may enable broad impact to confidentiality, integrity, and availability.
+
+CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.13 (12s)
+Tokens     ↑ 14.6k (9.3k cached, 5.3k written) • ↓ 1.2k (1.0k reasoning)
+Resume     copilot --resume=8fe10e3a-81a0-493c-97f3-81536b4444fd
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 133717500,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 3
+    },
+    "cache_read": {
+      "tokenCount": 9300
+    },
+    "cache_write": {
+      "tokenCount": 5255
+    },
+    "output": {
+      "tokenCount": 1174
+    }
+  },
+  "totalApiDurationMs": 8980,
+  "sessionStartTime": "2026-12-03T18:41:07.918Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "gpt-6-luna": {
+      "requests": {
+        "count": 1,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 14558,
+        "outputTokens": 1174,
+        "cacheReadTokens": 9300,
+        "cacheWriteTokens": 5255,
+        "reasoningTokens": 1034
+      },
+      "cacheExpiresAt": "2026-12-03T19:11:11.084Z",
+      "totalNanoAiu": 133717500,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 3
+        },
+        "cache_read": {
+          "tokenCount": 9300
+        },
+        "cache_write": {
+          "tokenCount": 5255
+        },
+        "output": {
+          "tokenCount": 1174
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 8980,
+      "totalNanoAiu": 133717500,
+      "modelMetrics": {
+        "gpt-6-luna": {
+          "requests": {
+            "count": 1,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 14558,
+            "outputTokens": 1174,
+            "cacheReadTokens": 9300,
+            "cacheWriteTokens": 5255,
+            "reasoningTokens": 1034
+          },
+          "totalNanoAiu": 133717500,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 3
+            },
+            "cache_read": {
+              "tokenCount": 9300
+            },
+            "cache_write": {
+              "tokenCount": 5255
+            },
+            "output": {
+              "tokenCount": 1174
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "gpt-6-luna",
+      "metrics": {
+        "requests": {
+          "count": 1,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 14558,
+          "outputTokens": 1174,
+          "cacheReadTokens": 9300,
+          "cacheWriteTokens": 5255,
+          "reasoningTokens": 1034
+        },
+        "totalNanoAiu": 133717500,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 3
+          },
+          "cache_read": {
+            "tokenCount": 9300
+          },
+          "cache_write": {
+            "tokenCount": 5255
+          },
+          "output": {
+            "tokenCount": 1174
+          }
+        }
+      },
+      "modelDisplayName": "GPT-6 Luna"
+    }
+  ],
+  "currentModel": "gpt-6-luna",
+  "lastCallInputTokens": 14558,
+  "lastCallOutputTokens": 1174
+}
