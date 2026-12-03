@@ -70,7 +70,7 @@ New entries are added at the bottom.
 - **Decision:** keep `cvss-v3-1-severity` version 1 unchanged for the held-out test-set comparison.
 - **Alternatives:** revise the skill further using the practice results; run more practice rounds before freezing.
 - **Reason:** preserve the tested candidate and avoid further tuning on practice tasks before measuring on the test set.
-- **Pull request:** pending
+- **Pull request:** #5
 
 <!-- Template for a new entry (this comment does not show on GitHub):
 
