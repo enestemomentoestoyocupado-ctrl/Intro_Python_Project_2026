@@ -60,6 +60,12 @@ New entries are added at the bottom.
 - **Reason:** the baseline should not be influenced by unrelated skills. Checking the plugin state avoids changing or removing the user's plugin, and the two-task run checks the runner before a larger batch.
 - **Pull request:** #2
 
+### D9. Add CVSS v3.1 severity skill (version 1)
+- **Decision:** add one model-invoked skill with an evidence-based workflow, rules for all eight base metrics, and focused checks for PR and Scope.
+- **Alternatives:** run without a skill; add a separate reference file or script; revise the skill before testing it.
+- **Reason:** the skill activated in all 20 practice runs. Compared with the no-skill baseline, MAD changed from 0.91 to 0.83; exact matches changed from 10/20 to 9/20; score gaps improved on 5 tasks, worsened on 4, and stayed the same on 11. Metric accuracy changed: AV 20/20 to 18/20, AC 17/20 to 16/20, PR stayed 15/20, UI 19/20 to 18/20, Scope 16/20 to 18/20, C stayed 18/20, I 18/20 to 20/20, and A 18/20 to 20/20. All answers were valid.
+- **Pull request:** pending
+
 <!-- Template for a new entry (this comment does not show on GitHub):
 
 ### D#. Short title

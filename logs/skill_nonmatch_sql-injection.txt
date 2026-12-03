@@ -1,0 +1,162 @@
+Prompt: Explain in two sentences what SQL injection is.
+Elapsed: 8s | exit 0
+
+--- stdout ---
+SQL injection is an attack in which malicious SQL code is inserted into application inputs that are passed to a database. It can let attackers bypass security controls, read or modify data, or execute unintended database operations.
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.09 (5s)
+Tokens     ↑ 21.0k (13.8k cached) • ↓ 45
+Resume     copilot --resume=e41f3c95-6e78-4fb6-86a5-b5dbf24679d4
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 87754000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 7168
+    },
+    "cache_read": {
+      "tokenCount": 13824
+    },
+    "cache_write": {
+      "tokenCount": 0
+    },
+    "output": {
+      "tokenCount": 45
+    }
+  },
+  "totalApiDurationMs": 2052,
+  "sessionStartTime": "2026-12-03T20:17:22.364Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "mai-code-2-flash": {
+      "requests": {
+        "count": 1,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 20992,
+        "outputTokens": 45,
+        "cacheReadTokens": 13824,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 0
+      },
+      "cacheExpiresAt": "2026-12-03T20:47:24.991Z",
+      "totalNanoAiu": 87754000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 7168
+        },
+        "cache_read": {
+          "tokenCount": 13824
+        },
+        "cache_write": {
+          "tokenCount": 0
+        },
+        "output": {
+          "tokenCount": 45
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 2052,
+      "totalNanoAiu": 87754000,
+      "modelMetrics": {
+        "mai-code-2-flash": {
+          "requests": {
+            "count": 1,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 20992,
+            "outputTokens": 45,
+            "cacheReadTokens": 13824,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 0
+          },
+          "totalNanoAiu": 87754000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 7168
+            },
+            "cache_read": {
+              "tokenCount": 13824
+            },
+            "cache_write": {
+              "tokenCount": 0
+            },
+            "output": {
+              "tokenCount": 45
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "mai-code-2-flash",
+      "metrics": {
+        "requests": {
+          "count": 1,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 20992,
+          "outputTokens": 45,
+          "cacheReadTokens": 13824,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 0
+        },
+        "totalNanoAiu": 87754000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 7168
+          },
+          "cache_read": {
+            "tokenCount": 13824
+          },
+          "cache_write": {
+            "tokenCount": 0
+          },
+          "output": {
+            "tokenCount": 45
+          }
+        }
+      },
+      "modelDisplayName": "MAI Code 2 Flash"
+    }
+  ],
+  "currentModel": "mai-code-2-flash",
+  "lastCallInputTokens": 20992,
+  "lastCallOutputTokens": 45
+}
+
+--- debug log files ---
+/Users/nicolas/cli_workspace/with/skill-check-nonmatch/copilot-logs/.copilot-log.lock
+/Users/nicolas/cli_workspace/with/skill-check-nonmatch/copilot-logs/process-1796329042080-17394.log
+
+--- skill activation check ---
+The request context lists cvss-v3-1-severity as available, but the run has no skill(cvss-v3-1-severity) activation marker in stdout, stderr, or debug output. The skill was available but not invoked.
