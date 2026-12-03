@@ -1,0 +1,179 @@
+=== 2026-12-03T19:40:38+01:00 | 49.52s | exit 0 | model MAI Code 2 Flash ===
+
+--- stdout ---
+ ✗ Shell Search NVD for ma… Permission to run this tool was denied due to the following rules: `url`
+   curl -sG ']8;id=md-17jjqbn;https://services.nvd.nist.gov/rest/json/cves/2.0https://services.nvd.nist.gov/rest/json/cves/2.0]8;;]8;;' --data-urlencode ]8;;
+   'keywordSearch=TOTOLINK A3300R setIpv6Cfg pppoePass' | python3 -m json.tool | head -n 120
+
+ ✗ Fetching web content https://services.nvd.nist.gov/res… Permission to access this URL was denied.
+
+ ● Search code (MCP:… Output too large to read at once (35.9 KB). Saved to: /var/folders/2g/24zc3...
+
+ ✗ Get file or directory contents  MCP server 'github-mcp-server': failed to get git tree: Invalid o
+   MCP server 'github-mcp-server': failed to get git tree: Invalid object requested. SHA must 
+   identify a commit or a tree.
+
+ ● Get file or directory contents  successfully downloaded text file (SHA: 172dbac5711c215afa416b8db
+
+- **AV: Network (N)** — Exploitable through the device’s network-accessible web interface.
+- **AC: Low (L)** — No specialized access or conditions are required beyond reaching the vulnerable service.
+- **PR: Low (L)** — Exploitation appears to require an authenticated administrative request/token.
+- **UI: None (N)** — No user action is required.
+- **S: Unchanged (U)** — Commands execute within the router’s existing security scope.
+- **C: High (H)** — OS command execution may expose sensitive device or network data.
+- **I: High (H)** — Arbitrary commands permit full modification of device data and configuration.
+- **A: High (H)** — Arbitrary commands can disable or disrupt device operation.
+
+**CVSS v3.1 Base Score: 8.8 (High)**
+
+CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.37 (48s)
+Tokens     ↑ 131.8k (111.6k cached) • ↓ 1.2k (616 reasoning)
+Resume     copilot --resume=729e983a-09c8-4212-aaad-b1c4cc799c1f
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 372236000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 20232
+    },
+    "cache_read": {
+      "tokenCount": 111616
+    },
+    "cache_write": {
+      "tokenCount": 0
+    },
+    "output": {
+      "tokenCount": 1166
+    }
+  },
+  "totalApiDurationMs": 39318,
+  "sessionStartTime": "2026-12-03T18:39:49.402Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "mai-code-2-flash": {
+      "requests": {
+        "count": 6,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 131848,
+        "outputTokens": 1166,
+        "cacheReadTokens": 111616,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 616
+      },
+      "cacheExpiresAt": "2026-12-03T19:10:26.566Z",
+      "totalNanoAiu": 372236000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 20232
+        },
+        "cache_read": {
+          "tokenCount": 111616
+        },
+        "cache_write": {
+          "tokenCount": 0
+        },
+        "output": {
+          "tokenCount": 1166
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 39318,
+      "totalNanoAiu": 372236000,
+      "modelMetrics": {
+        "mai-code-2-flash": {
+          "requests": {
+            "count": 6,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 131848,
+            "outputTokens": 1166,
+            "cacheReadTokens": 111616,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 616
+          },
+          "totalNanoAiu": 372236000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 20232
+            },
+            "cache_read": {
+              "tokenCount": 111616
+            },
+            "cache_write": {
+              "tokenCount": 0
+            },
+            "output": {
+              "tokenCount": 1166
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "mai-code-2-flash",
+      "metrics": {
+        "requests": {
+          "count": 6,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 131848,
+          "outputTokens": 1166,
+          "cacheReadTokens": 111616,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 616
+        },
+        "totalNanoAiu": 372236000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 20232
+          },
+          "cache_read": {
+            "tokenCount": 111616
+          },
+          "cache_write": {
+            "tokenCount": 0
+          },
+          "output": {
+            "tokenCount": 1166
+          }
+        }
+      },
+      "modelDisplayName": "MAI Code 2 Flash"
+    }
+  ],
+  "currentModel": "mai-code-2-flash",
+  "lastCallInputTokens": 23356,
+  "lastCallOutputTokens": 557
+}

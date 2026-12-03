@@ -1,0 +1,197 @@
+=== 2026-12-03T19:42:57+01:00 | 45.49s | exit 0 | model MAI Code 2 Flash ===
+
+--- stdout ---
+ ✗ Shell  Permission denied because no interactive user response was available. Retry in an interact
+   python3 - <<'PY'
+   import urllib.parse, urllib.request, json
+   q=urllib.parse.quote('"Insufficient authentication flow" "locked credentials" Checkmk')
+   url='https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch='+q
+   with urllib.request.urlopen(url, timeout=20) as r:
+       d=json.load(r)
+   for x in d.get('vulnerabilities',[]):
+       c=x['cve']
+       print(c['id'])
+       print(c.get('descriptions'))
+       print(c.get('metrics'))
+   PY
+   Approval check
+     └ ✗ Denied, no one to approve shell command (python3)
+   Permission denied because no interactive user response was available. Retry in an interactive 
+   session so the user can approve it, or try an alternative that does not require this permission.
+
+ ✗ Fetching web content https://services.nvd.nist.gov/res… Permission to access this URL was denied.
+
+ ● Search repositories (MCP: github-mcp-ser… {"incomplete_results":false,"items":[],"total_count":0}
+
+ ● Search issues (MCP: github-mcp-server) ·… {"incomplete_results":false,"items":[],"total_count":0}
+
+ ● Search code (MCP:… {"incomplete_results":false,"items":[{"name":"CVE-2023-31211.json","path":"...
+
+ ● Get file or directory contents  successfully downloaded text file (SHA: 67d98154fee7346fb20a83d5d
+
+ ● Get file or directory contents  successfully downloaded text file (SHA: 15450dfcb309c567fe07230ac
+
+ ● Get file or directory contents  Output too large to read at once (37.8 KB). Saved to: /var/folder
+
+**CVSS v3.1 Base Score: 8.8 (High)**
+
+- **AV: Network (N)** — The vulnerability is remotely accessible.
+- **AC: Low (L)** — Exploitation requires no specialized conditions.
+- **PR: Low (L)** — A low-privilege account or credential is required.
+- **UI: None (N)** — No user interaction is required.
+- **S: Unchanged (U)** — Impact remains within the vulnerable component.
+- **C: High (H)** — Authentication bypass exposes credentials and sensitive information.
+- **I: High (H)** — Authentication controls can be bypassed.
+- **A: High (H)** — Lockout and availability controls may be defeated.
+
+CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.55 (44s)
+Tokens     ↑ 143.0k (104.4k cached) • ↓ 1.2k (380 reasoning)
+Resume     copilot --resume=bb13c2e9-b8b2-461a-98a3-d3aeb0b0722a
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 548698000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 38585
+    },
+    "cache_read": {
+      "tokenCount": 104448
+    },
+    "cache_write": {
+      "tokenCount": 0
+    },
+    "output": {
+      "tokenCount": 1168
+    }
+  },
+  "totalApiDurationMs": 35375,
+  "sessionStartTime": "2026-12-03T18:42:12.227Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "mai-code-2-flash": {
+      "requests": {
+        "count": 6,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 143033,
+        "outputTokens": 1168,
+        "cacheReadTokens": 104448,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 380
+      },
+      "cacheExpiresAt": "2026-12-03T19:12:45.394Z",
+      "totalNanoAiu": 548698000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 38585
+        },
+        "cache_read": {
+          "tokenCount": 104448
+        },
+        "cache_write": {
+          "tokenCount": 0
+        },
+        "output": {
+          "tokenCount": 1168
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 35375,
+      "totalNanoAiu": 548698000,
+      "modelMetrics": {
+        "mai-code-2-flash": {
+          "requests": {
+            "count": 6,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 143033,
+            "outputTokens": 1168,
+            "cacheReadTokens": 104448,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 380
+          },
+          "totalNanoAiu": 548698000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 38585
+            },
+            "cache_read": {
+              "tokenCount": 104448
+            },
+            "cache_write": {
+              "tokenCount": 0
+            },
+            "output": {
+              "tokenCount": 1168
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "mai-code-2-flash",
+      "metrics": {
+        "requests": {
+          "count": 6,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 143033,
+          "outputTokens": 1168,
+          "cacheReadTokens": 104448,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 380
+        },
+        "totalNanoAiu": 548698000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 38585
+          },
+          "cache_read": {
+            "tokenCount": 104448
+          },
+          "cache_write": {
+            "tokenCount": 0
+          },
+          "output": {
+            "tokenCount": 1168
+          }
+        }
+      },
+      "modelDisplayName": "MAI Code 2 Flash"
+    }
+  ],
+  "currentModel": "mai-code-2-flash",
+  "lastCallInputTokens": 29726,
+  "lastCallOutputTokens": 407
+}

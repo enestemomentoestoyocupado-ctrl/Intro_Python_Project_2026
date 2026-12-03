@@ -1,0 +1,165 @@
+=== 2026-12-03T19:40:52+01:00 | 13.55s | exit 0 | model MAI Code 2 Flash ===
+
+--- stdout ---
+- **AV: Network (N)** — the attack can be launched remotely.
+- **AC: Low (L)** — no special access conditions are described.
+- **PR: None (N)** — no privileges are required.
+- **UI: None (N)** — no victim interaction is stated.
+- **S: Unchanged (U)** — the vulnerability is confined to the vulnerable component.
+- **C: None (N)** — no confidentiality impact is described.
+- **I: None (N)** — no integrity impact is described.
+- **A: High (H)** — the described outcome is denial of service.
+
+**CVSS v3.1 Base Score: 7.5**
+
+CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.11 (11s)
+Tokens     ↑ 21.3k (13.8k cached) • ↓ 415 (241 reasoning)
+Resume     copilot --resume=ecb4d32d-f926-4a98-8613-b0a3157b4a74
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 109034000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 7446
+    },
+    "cache_read": {
+      "tokenCount": 13824
+    },
+    "cache_write": {
+      "tokenCount": 0
+    },
+    "output": {
+      "tokenCount": 415
+    }
+  },
+  "totalApiDurationMs": 9206,
+  "sessionStartTime": "2026-12-03T18:40:39.540Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "mai-code-2-flash": {
+      "requests": {
+        "count": 1,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 21270,
+        "outputTokens": 415,
+        "cacheReadTokens": 13824,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 241
+      },
+      "cacheExpiresAt": "2026-12-03T19:10:42.165Z",
+      "totalNanoAiu": 109034000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 7446
+        },
+        "cache_read": {
+          "tokenCount": 13824
+        },
+        "cache_write": {
+          "tokenCount": 0
+        },
+        "output": {
+          "tokenCount": 415
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 9206,
+      "totalNanoAiu": 109034000,
+      "modelMetrics": {
+        "mai-code-2-flash": {
+          "requests": {
+            "count": 1,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 21270,
+            "outputTokens": 415,
+            "cacheReadTokens": 13824,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 241
+          },
+          "totalNanoAiu": 109034000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 7446
+            },
+            "cache_read": {
+              "tokenCount": 13824
+            },
+            "cache_write": {
+              "tokenCount": 0
+            },
+            "output": {
+              "tokenCount": 415
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "mai-code-2-flash",
+      "metrics": {
+        "requests": {
+          "count": 1,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 21270,
+          "outputTokens": 415,
+          "cacheReadTokens": 13824,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 241
+        },
+        "totalNanoAiu": 109034000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 7446
+          },
+          "cache_read": {
+            "tokenCount": 13824
+          },
+          "cache_write": {
+            "tokenCount": 0
+          },
+          "output": {
+            "tokenCount": 415
+          }
+        }
+      },
+      "modelDisplayName": "MAI Code 2 Flash"
+    }
+  ],
+  "currentModel": "mai-code-2-flash",
+  "lastCallInputTokens": 21270,
+  "lastCallOutputTokens": 415
+}
