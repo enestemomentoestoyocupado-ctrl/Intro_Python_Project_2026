@@ -48,6 +48,18 @@ New entries are added at the bottom.
 - **Reason:** pitch feedback: redo the run that was done in Ask mode. A skill can only load when the agent can read files, and a fair comparison needs the same mode in both conditions.
 - **Pull request:** #1
 
+### D7. Run tasks in separate Copilot CLI sessions
+- **Decision:** use `runner.py` to run each task in a fresh folder outside the repository. Copy only the skill into the `with` condition, block URL access, and save each response and run detail as it finishes.
+- **Alternatives:** run tasks by hand; reuse one folder or chat; save all answers only after the full batch.
+- **Reason:** separate folders prevent files from one task or condition affecting another, and saving after each run makes interrupted batches easy to resume.
+- **Pull request:** #
+
+### D8. Check the skill plugin before each batch
+- **Decision:** stop the runner unless `mattpocock-skills` is disabled, then smoke-test it on t001 and t002 without the skill.
+- **Alternatives:** allow the plugin to stay enabled; uninstall the plugin; skip the small test.
+- **Reason:** the baseline should not be influenced by unrelated skills. Checking the plugin state avoids changing or removing the user's plugin, and the two-task run checks the runner before a larger batch.
+- **Pull request:** #
+
 <!-- Template for a new entry (this comment does not show on GitHub):
 
 ### D#. Short title
