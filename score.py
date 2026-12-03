@@ -64,6 +64,17 @@ def check_examples():
     assert find_vector(no_vector) == "invalid"
     assert find_vector(broken_vector) == "invalid"
 
+    low_vector = "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    high_vector = "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    assert score_vector(low_vector) == 5.5
+    assert score_vector(high_vector) == 9.8
+
+    gold = [{"id": "t001", "split": "dev", "gt": high_vector, "url": ""}]
+    answers = [{"id": "t001", "response": high_vector}]
+    results, _, _ = build_results(gold, answers)
+    assert results[0]["gap"] == 0.0
+    print("Score checks passed: exact answer 0.00; test vectors 5.5 and 9.8.")
+
 
 def score_vector(vector):
     """Return a CVSS base score using the cvss package."""
@@ -108,8 +119,16 @@ def read_jsonl(path, required_fields, label):
     return records
 
 
-def build_results(gold_records, answer_records):
-    """Score each gold task and keep a row for missing answers."""
+def vector_metrics(vector):
+    """Return the eight values from a vector."""
+    return {
+        part.split(":", 1)[0]: part.split(":", 1)[1]
+        for part in vector.split("/")[1:]
+    }
+
+
+def build_results(gold_records, answer_records, include_missing=True):
+    """Score tasks and keep a row for each selected task."""
     gold_by_id = {}
     for record in gold_records:
         task_id = record["id"]
@@ -131,41 +150,77 @@ def build_results(gold_records, answer_records):
             raise ValueError(f"duplicate id in answers file: {task_id}")
         if not isinstance(record["response"], str):
             raise ValueError(f"response for {task_id} must be text")
-        answers_by_id[task_id] = record["response"]
+        answers_by_id[task_id] = record
 
     unknown_ids = sorted(set(answers_by_id) - set(gold_by_id))
-    missing_ids = [task_id for task_id in gold_by_id if task_id not in answers_by_id]
+    missing_ids = (
+        [task_id for task_id in gold_by_id if task_id not in answers_by_id]
+        if include_missing
+        else []
+    )
     results = []
 
-    for task_id, gold in gold_by_id.items():
+    task_ids = list(gold_by_id) if include_missing else list(answers_by_id)
+    for task_id in task_ids:
+        if task_id not in gold_by_id:
+            continue
+        gold = gold_by_id[task_id]
         missing = task_id not in answers_by_id
-        response = None if missing else answers_by_id[task_id]
+        answer = {} if missing else answers_by_id[task_id]
+        response = None if missing else answer["response"]
         agent_vector = "invalid" if missing else find_vector(response)
         gold_vector = gold["gt"]
-        gold_score = score_vector(gold_vector)
+        correct_score = score_vector(gold_vector)
 
-        if agent_vector == "invalid":
-            agent_score = None
-            difference = 10.0
+        agent_score = None
+        valid = False
+        if agent_vector != "invalid":
+            try:
+                agent_score = score_vector(agent_vector)
+            except ValueError:
+                agent_vector = "invalid"
+            else:
+                valid = True
+
+        if not valid:
+            gap = 10.0
             exact = False
             status = "missing" if missing else "invalid"
+            agent_metrics = {}
         else:
-            agent_score = score_vector(agent_vector)
-            difference = abs(gold_score - agent_score)
+            gap = abs(correct_score - agent_score)
             exact = agent_vector == gold_vector
             status = "valid"
+            agent_metrics = vector_metrics(agent_vector)
+
+        correct_metrics = vector_metrics(gold_vector)
+        metric_matches = {
+            name: valid and agent_metrics.get(name) == correct_metrics[name]
+            for name, _ in METRIC_VALUES
+        }
+        condition = answer.get("condition", "unknown")
+        model = answer.get("model", "unknown")
+        seconds = answer.get("seconds")
 
         results.append(
             {
                 "id": task_id,
                 "split": gold["split"],
+                "condition": condition,
+                "model": model,
+                "vector": agent_vector,
+                "valid": valid,
+                "agent_score": agent_score,
+                "correct_score": correct_score,
+                "gap": gap,
+                "exact": exact,
+                **metric_matches,
+                "seconds": seconds,
                 "response": response,
                 "agent_vector": agent_vector,
                 "gold_vector": gold_vector,
-                "agent_score": agent_score,
-                "gold_score": gold_score,
-                "difference": difference,
-                "exact": exact,
+                "gold_score": correct_score,
+                "difference": gap,
                 "status": status,
             }
         )
@@ -191,6 +246,34 @@ def summarize(results, label):
     )
 
 
+def summarize_runner_results(results):
+    """Print the runner summary and metric accuracy."""
+    count = len(results)
+    if count == 0:
+        print("No tasks to score.")
+        return
+
+    mad = sum(row["gap"] for row in results) / count
+    valid_rows = [row for row in results if row["valid"]]
+    valid_mad = (
+        f"{sum(row['gap'] for row in valid_rows) / len(valid_rows):.2f}"
+        if valid_rows
+        else "n/a"
+    )
+    exact = sum(row["exact"] for row in results)
+    invalid = count - len(valid_rows)
+    print(
+        f"Tasks: {count}; MAD (invalid=10): {mad:.2f}; "
+        f"MAD over valid answers: {valid_mad}; exact: {exact}/{count}; "
+        f"invalid: {invalid}."
+    )
+    accuracy = ", ".join(
+        f"{name}: {sum(row[name] for row in results)}/{count}"
+        for name, _ in METRIC_VALUES
+    )
+    print(f"Metric accuracy: {accuracy}")
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Score agent CVSS answers against the private answer key."
@@ -199,8 +282,7 @@ def main():
     parser.add_argument(
         "--output",
         type=Path,
-        default=ROOT / "scores.jsonl",
-        help="per-task results file (default: scores.jsonl beside this script)",
+        help="per-task results file (default: scores.jsonl for old files, results/<answers>_scored.jsonl for runner files)",
     )
     args = parser.parse_args()
 
@@ -209,21 +291,36 @@ def main():
             ROOT / "private" / "gold.jsonl", {"id", "split", "gt", "url"}, "gold"
         )
         answer_records = read_jsonl(args.answers, {"id", "response"}, "answers")
-        results, missing_ids, unknown_ids = build_results(
-            gold_records, answer_records
+        runner_fields = {"condition", "model", "seconds", "exit_code"}
+        runner_output = bool(answer_records) and all(
+            runner_fields.issubset(record) for record in answer_records
         )
-        with args.output.open("w", encoding="utf-8", newline="\n") as output:
+        results, missing_ids, unknown_ids = build_results(
+            gold_records, answer_records, include_missing=not runner_output
+        )
+        output_path = args.output
+        if output_path is None:
+            output_path = (
+                ROOT / "results" / f"{args.answers.stem}_scored.jsonl"
+                if runner_output
+                else ROOT / "scores.jsonl"
+            )
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        with output_path.open("w", encoding="utf-8", newline="\n") as output:
             for result in results:
                 output.write(json.dumps(result, ensure_ascii=False) + "\n")
     except (OSError, ValueError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 2
 
-    summarize([row for row in results if row["split"] == "dev"], "Practice")
-    summarize([row for row in results if row["split"] == "test"], "Test")
-    summarize(results, "All")
+    if runner_output:
+        summarize_runner_results(results)
+    else:
+        summarize([row for row in results if row["split"] == "dev"], "Practice")
+        summarize([row for row in results if row["split"] == "test"], "Test")
+        summarize(results, "All")
 
-    print(f"Saved per-task results to {args.output}.")
+    print(f"Saved per-task results to {output_path}.")
     print(f"Missing answer ids: {', '.join(missing_ids) if missing_ids else 'none'}")
     print(f"Unknown answer ids: {', '.join(unknown_ids) if unknown_ids else 'none'}")
     return 0
