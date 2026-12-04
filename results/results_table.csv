@@ -1,0 +1,4 @@
+Condition,MAD,MAD valid only,Exact matches,Invalid answers,AV accuracy (%),AC accuracy (%),PR accuracy (%),UI accuracy (%),S accuracy (%),C accuracy (%),I accuracy (%),A accuracy (%)
+Lazy baseline,2.27,2.27,18,0,80.00,96.25,58.75,72.50,80.00,61.25,52.50,62.50
+Without skill,0.86,0.75,40,1,91.25,92.50,83.75,92.50,82.50,87.50,86.25,85.00
+With skill,1.22,1.22,33,0,90.00,93.75,73.75,91.25,86.25,81.25,81.25,81.25
