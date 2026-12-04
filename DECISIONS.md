@@ -66,6 +66,12 @@ New entries are added at the bottom.
 - **Reason:** the skill activated in all 20 practice runs. Compared with the no-skill baseline, MAD changed from 0.91 to 0.83; exact matches changed from 10/20 to 9/20; score gaps improved on 5 tasks, worsened on 4, and stayed the same on 11. Metric accuracy changed: AV 20/20 to 18/20, AC 17/20 to 16/20, PR stayed 15/20, UI 19/20 to 18/20, Scope 16/20 to 18/20, C stayed 18/20, I 18/20 to 20/20, and A 18/20 to 20/20. All answers were valid.
 - **Pull request:** #4
 
+### D11. Freeze skill version 1
+- **Decision:** keep `cvss-v3-1-severity` version 1 unchanged for the held-out test-set comparison.
+- **Alternatives:** revise the skill further using the practice results; run more practice rounds before freezing.
+- **Reason:** preserve the tested candidate and avoid further tuning on practice tasks before measuring on the test set.
+- **Pull request:** #5
+
 <!-- Template for a new entry (this comment does not show on GitHub):
 
 ### D#. Short title
