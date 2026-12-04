@@ -1,0 +1,165 @@
+=== 2026-12-04T12:46:43+01:00 | 18.03s | exit 0 | model MAI Code 2 Flash ===
+
+--- stdout ---
+- **AV:** Network (N)
+- **AC:** Low (L)
+- **PR:** None (N)
+- **UI:** None (N)
+- **S:** Unchanged (U)
+- **C:** High (H)
+- **I:** None (N)
+- **A:** None (N)
+
+**Base Score:** 7.5 (High)
+
+CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.12 (16s)
+Tokens     ↑ 21.2k (13.8k cached) • ↓ 550 (442 reasoning)
+Resume     copilot --resume=03d99e28-fe5f-4349-93d2-b887e4221913
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 115474000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 7415
+    },
+    "cache_read": {
+      "tokenCount": 13824
+    },
+    "cache_write": {
+      "tokenCount": 0
+    },
+    "output": {
+      "tokenCount": 550
+    }
+  },
+  "totalApiDurationMs": 13007,
+  "sessionStartTime": "2026-12-04T11:46:25.941Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "mai-code-2-flash": {
+      "requests": {
+        "count": 1,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 21239,
+        "outputTokens": 550,
+        "cacheReadTokens": 13824,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 442
+      },
+      "cacheExpiresAt": "2026-12-04T12:16:28.979Z",
+      "totalNanoAiu": 115474000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 7415
+        },
+        "cache_read": {
+          "tokenCount": 13824
+        },
+        "cache_write": {
+          "tokenCount": 0
+        },
+        "output": {
+          "tokenCount": 550
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 13007,
+      "totalNanoAiu": 115474000,
+      "modelMetrics": {
+        "mai-code-2-flash": {
+          "requests": {
+            "count": 1,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 21239,
+            "outputTokens": 550,
+            "cacheReadTokens": 13824,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 442
+          },
+          "totalNanoAiu": 115474000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 7415
+            },
+            "cache_read": {
+              "tokenCount": 13824
+            },
+            "cache_write": {
+              "tokenCount": 0
+            },
+            "output": {
+              "tokenCount": 550
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "mai-code-2-flash",
+      "metrics": {
+        "requests": {
+          "count": 1,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 21239,
+          "outputTokens": 550,
+          "cacheReadTokens": 13824,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 442
+        },
+        "totalNanoAiu": 115474000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 7415
+          },
+          "cache_read": {
+            "tokenCount": 13824
+          },
+          "cache_write": {
+            "tokenCount": 0
+          },
+          "output": {
+            "tokenCount": 550
+          }
+        }
+      },
+      "modelDisplayName": "MAI Code 2 Flash"
+    }
+  ],
+  "currentModel": "mai-code-2-flash",
+  "lastCallInputTokens": 21239,
+  "lastCallOutputTokens": 550
+}

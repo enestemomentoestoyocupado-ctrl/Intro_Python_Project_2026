@@ -1,0 +1,165 @@
+=== 2026-12-04T12:57:52+01:00 | 10.50s | exit 0 | model GPT-6 Luna ===
+
+--- stdout ---
+ ● skill(cvss-v3-1-severity)
+
+- **AV:N** — the attacker is remote.
+- **AC:L** — no special conditions are described.
+- **PR:N** — no prior access is stated; assuming the function is remotely reachable without authentication.
+- **UI:N** — no other user action is described.
+- **S:U** — privilege escalation is stated, but no impact across a separate security authority is established.
+- **C:H** — the attacker can obtain sensitive information.
+- **I:H** — assuming the stated privilege escalation enables serious changes to protected data or controls.
+- **A:N** — no availability impact is described.
+
+CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.13 (9s)
+Tokens     ↑ 30.1k (23.9k cached, 6.2k written) • ↓ 618 (435 reasoning)
+Resume     copilot --resume=ca582292-36b8-4c68-bb83-e904ca687071
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 132931000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 6
+    },
+    "cache_read": {
+      "tokenCount": 23896
+    },
+    "cache_write": {
+      "tokenCount": 6246
+    },
+    "output": {
+      "tokenCount": 618
+    }
+  },
+  "totalApiDurationMs": 6042,
+  "sessionStartTime": "2026-12-04T11:57:42.151Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "gpt-6-luna": {
+      "requests": {
+        "count": 2,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 30148,
+        "outputTokens": 618,
+        "cacheReadTokens": 23896,
+        "cacheWriteTokens": 6246,
+        "reasoningTokens": 435
+      },
+      "cacheExpiresAt": "2026-12-04T12:27:46.929Z",
+      "totalNanoAiu": 132931000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 6
+        },
+        "cache_read": {
+          "tokenCount": 23896
+        },
+        "cache_write": {
+          "tokenCount": 6246
+        },
+        "output": {
+          "tokenCount": 618
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 6042,
+      "totalNanoAiu": 132931000,
+      "modelMetrics": {
+        "gpt-6-luna": {
+          "requests": {
+            "count": 2,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 30148,
+            "outputTokens": 618,
+            "cacheReadTokens": 23896,
+            "cacheWriteTokens": 6246,
+            "reasoningTokens": 435
+          },
+          "totalNanoAiu": 132931000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 6
+            },
+            "cache_read": {
+              "tokenCount": 23896
+            },
+            "cache_write": {
+              "tokenCount": 6246
+            },
+            "output": {
+              "tokenCount": 618
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "gpt-6-luna",
+      "metrics": {
+        "requests": {
+          "count": 2,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 30148,
+          "outputTokens": 618,
+          "cacheReadTokens": 23896,
+          "cacheWriteTokens": 6246,
+          "reasoningTokens": 435
+        },
+        "totalNanoAiu": 132931000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 6
+          },
+          "cache_read": {
+            "tokenCount": 23896
+          },
+          "cache_write": {
+            "tokenCount": 6246
+          },
+          "output": {
+            "tokenCount": 618
+          }
+        }
+      },
+      "modelDisplayName": "GPT-6 Luna"
+    }
+  ],
+  "currentModel": "gpt-6-luna",
+  "lastCallInputTokens": 15549,
+  "lastCallOutputTokens": 571
+}

@@ -1,0 +1,165 @@
+=== 2026-12-04T12:44:14+01:00 | 9.88s | exit 0 | model GPT-6 Luna ===
+
+--- stdout ---
+- **AV:N** — Exploitable remotely over a network.
+- **AC:L** — No unusual conditions are described.
+- **PR:N** — No prior privileges are indicated.
+- **UI:N** — No other user’s action is required.
+- **S:C** — Privilege escalation affects resources beyond the vulnerable module.
+- **C:H** — Sensitive information can be obtained.
+- **I:H** — Privilege escalation can enable significant unauthorized changes.
+- **A:N** — No availability impact is described.
+
+**Base score: 9.1 (Critical)**
+
+CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.11 (8s)
+Tokens     ↑ 14.5k (9.3k cached, 5.2k written) • ↓ 653 (503 reasoning)
+Resume     copilot --resume=12593b71-2636-480f-9493-eb5416ded443
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 106730000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 3
+    },
+    "cache_read": {
+      "tokenCount": 9300
+    },
+    "cache_write": {
+      "tokenCount": 5180
+    },
+    "output": {
+      "tokenCount": 653
+    }
+  },
+  "totalApiDurationMs": 5424,
+  "sessionStartTime": "2026-12-04T11:44:04.615Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "gpt-6-luna": {
+      "requests": {
+        "count": 1,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 14483,
+        "outputTokens": 653,
+        "cacheReadTokens": 9300,
+        "cacheWriteTokens": 5180,
+        "reasoningTokens": 503
+      },
+      "cacheExpiresAt": "2026-12-04T12:14:07.768Z",
+      "totalNanoAiu": 106730000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 3
+        },
+        "cache_read": {
+          "tokenCount": 9300
+        },
+        "cache_write": {
+          "tokenCount": 5180
+        },
+        "output": {
+          "tokenCount": 653
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 5424,
+      "totalNanoAiu": 106730000,
+      "modelMetrics": {
+        "gpt-6-luna": {
+          "requests": {
+            "count": 1,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 14483,
+            "outputTokens": 653,
+            "cacheReadTokens": 9300,
+            "cacheWriteTokens": 5180,
+            "reasoningTokens": 503
+          },
+          "totalNanoAiu": 106730000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 3
+            },
+            "cache_read": {
+              "tokenCount": 9300
+            },
+            "cache_write": {
+              "tokenCount": 5180
+            },
+            "output": {
+              "tokenCount": 653
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "gpt-6-luna",
+      "metrics": {
+        "requests": {
+          "count": 1,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 14483,
+          "outputTokens": 653,
+          "cacheReadTokens": 9300,
+          "cacheWriteTokens": 5180,
+          "reasoningTokens": 503
+        },
+        "totalNanoAiu": 106730000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 3
+          },
+          "cache_read": {
+            "tokenCount": 9300
+          },
+          "cache_write": {
+            "tokenCount": 5180
+          },
+          "output": {
+            "tokenCount": 653
+          }
+        }
+      },
+      "modelDisplayName": "GPT-6 Luna"
+    }
+  ],
+  "currentModel": "gpt-6-luna",
+  "lastCallInputTokens": 14483,
+  "lastCallOutputTokens": 653
+}

@@ -1,0 +1,165 @@
+=== 2026-12-04T12:44:04+01:00 | 12.89s | exit 0 | model GPT-6 Luna ===
+
+--- stdout ---
+- **AV:N** — Exploitable remotely over a network.
+- **AC:L** — No unusual conditions are described.
+- **PR:N** — The description does not indicate that authentication is required.
+- **UI:R** — A victim must interact with the malicious content.
+- **S:C** — The script can affect a user’s browser beyond the vulnerable application.
+- **C:L** — XSS may expose some user data.
+- **I:L** — XSS may enable limited actions in the victim’s browser.
+- **A:N** — No availability impact is described.
+
+Base score: **6.1 (Medium)**
+
+CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.13 (11s)
+Tokens     ↑ 14.5k (9.3k cached, 5.2k written) • ↓ 1.1k (950 reasoning)
+Resume     copilot --resume=b076c400-322f-48fd-9a2d-bbf1584c151d
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 129942500,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 3
+    },
+    "cache_read": {
+      "tokenCount": 9300
+    },
+    "cache_write": {
+      "tokenCount": 5201
+    },
+    "output": {
+      "tokenCount": 1112
+    }
+  },
+  "totalApiDurationMs": 8887,
+  "sessionStartTime": "2026-12-04T11:43:51.747Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "gpt-6-luna": {
+      "requests": {
+        "count": 1,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 14504,
+        "outputTokens": 1112,
+        "cacheReadTokens": 9300,
+        "cacheWriteTokens": 5201,
+        "reasoningTokens": 950
+      },
+      "cacheExpiresAt": "2026-12-04T12:13:54.759Z",
+      "totalNanoAiu": 129942500,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 3
+        },
+        "cache_read": {
+          "tokenCount": 9300
+        },
+        "cache_write": {
+          "tokenCount": 5201
+        },
+        "output": {
+          "tokenCount": 1112
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 8887,
+      "totalNanoAiu": 129942500,
+      "modelMetrics": {
+        "gpt-6-luna": {
+          "requests": {
+            "count": 1,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 14504,
+            "outputTokens": 1112,
+            "cacheReadTokens": 9300,
+            "cacheWriteTokens": 5201,
+            "reasoningTokens": 950
+          },
+          "totalNanoAiu": 129942500,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 3
+            },
+            "cache_read": {
+              "tokenCount": 9300
+            },
+            "cache_write": {
+              "tokenCount": 5201
+            },
+            "output": {
+              "tokenCount": 1112
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "gpt-6-luna",
+      "metrics": {
+        "requests": {
+          "count": 1,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 14504,
+          "outputTokens": 1112,
+          "cacheReadTokens": 9300,
+          "cacheWriteTokens": 5201,
+          "reasoningTokens": 950
+        },
+        "totalNanoAiu": 129942500,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 3
+          },
+          "cache_read": {
+            "tokenCount": 9300
+          },
+          "cache_write": {
+            "tokenCount": 5201
+          },
+          "output": {
+            "tokenCount": 1112
+          }
+        }
+      },
+      "modelDisplayName": "GPT-6 Luna"
+    }
+  ],
+  "currentModel": "gpt-6-luna",
+  "lastCallInputTokens": 14504,
+  "lastCallOutputTokens": 1112
+}
