@@ -1,0 +1,164 @@
+=== 2026-12-04T12:34:58+01:00 | 13.09s | exit 0 | model MAI Code 2 Flash ===
+
+--- stdout ---
+- **AV: Network (N)** — Stored XSS is exploited over a network.
+- **AC: Low (L)** — Exploitation requires no specialized access conditions.
+- **PR: Low (L)** — A contributor or authenticated user is typically needed to submit malicious content.
+- **UI: Required (R)** — A victim must view or interact with the affected page.
+- **S: Changed (C)** — XSS executes outside the vulnerable plugin's security authority.
+- **C: Low (L)** — Limited disclosure of victim data.
+- **I: Low (L)** — Limited modification of victim-side data or page behavior.
+- **A: None (N)** — No direct availability impact.
+
+**Base Score: 5.9 (Medium)**
+
+CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.24 (11s)
+Tokens     ↑ 21.2k • ↓ 466 (277 reasoning)
+Resume     copilot --resume=4915a3e1-9ebb-4336-8fde-6d73e20fb9f7
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 235270000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 21197
+    },
+    "cache_read": {
+      "tokenCount": 0
+    },
+    "cache_write": {
+      "tokenCount": 0
+    },
+    "output": {
+      "tokenCount": 466
+    }
+  },
+  "totalApiDurationMs": 9256,
+  "sessionStartTime": "2026-12-04T11:34:46.373Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "mai-code-2-flash": {
+      "requests": {
+        "count": 1,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 21197,
+        "outputTokens": 466,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 277
+      },
+      "totalNanoAiu": 235270000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 21197
+        },
+        "cache_read": {
+          "tokenCount": 0
+        },
+        "cache_write": {
+          "tokenCount": 0
+        },
+        "output": {
+          "tokenCount": 466
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 9256,
+      "totalNanoAiu": 235270000,
+      "modelMetrics": {
+        "mai-code-2-flash": {
+          "requests": {
+            "count": 1,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 21197,
+            "outputTokens": 466,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 277
+          },
+          "totalNanoAiu": 235270000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 21197
+            },
+            "cache_read": {
+              "tokenCount": 0
+            },
+            "cache_write": {
+              "tokenCount": 0
+            },
+            "output": {
+              "tokenCount": 466
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "mai-code-2-flash",
+      "metrics": {
+        "requests": {
+          "count": 1,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 21197,
+          "outputTokens": 466,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 277
+        },
+        "totalNanoAiu": 235270000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 21197
+          },
+          "cache_read": {
+            "tokenCount": 0
+          },
+          "cache_write": {
+            "tokenCount": 0
+          },
+          "output": {
+            "tokenCount": 466
+          }
+        }
+      },
+      "modelDisplayName": "MAI Code 2 Flash"
+    }
+  ],
+  "currentModel": "mai-code-2-flash",
+  "lastCallInputTokens": 21197,
+  "lastCallOutputTokens": 466
+}

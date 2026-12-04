@@ -1,0 +1,163 @@
+=== 2026-12-04T12:57:41+01:00 | 9.00s | exit 0 | model GPT-6 Luna ===
+
+--- stdout ---
+ ● skill(cvss-v3-1-severity)
+
+- **AV:L** — Exploitation is local.
+- **AC:L** — No special condition is described.
+- **PR:L** — The attacker needs regular-user privileges.
+- **UI:N** — No action by another user is mentioned.
+- **S:C** — Escalating from a regular user to higher local privileges crosses a security authority boundary.
+- **C:H/I:H/A:H** — Assuming the escalated privileges allow broad access to the system, they could compromise confidentiality, integrity, and availability.
+
+CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.12 (7s)
+Tokens     ↑ 30.1k (23.9k cached, 6.2k written) • ↓ 448 (285 reasoning)
+Resume     copilot --resume=d01b32d5-2af2-45c9-907e-529cbd642b78
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 124169000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 6
+    },
+    "cache_read": {
+      "tokenCount": 23884
+    },
+    "cache_write": {
+      "tokenCount": 6226
+    },
+    "output": {
+      "tokenCount": 448
+    }
+  },
+  "totalApiDurationMs": 4455,
+  "sessionStartTime": "2026-12-04T11:57:33.010Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "gpt-6-luna": {
+      "requests": {
+        "count": 2,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 30116,
+        "outputTokens": 448,
+        "cacheReadTokens": 23884,
+        "cacheWriteTokens": 6226,
+        "reasoningTokens": 285
+      },
+      "cacheExpiresAt": "2026-12-04T12:27:37.140Z",
+      "totalNanoAiu": 124169000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 6
+        },
+        "cache_read": {
+          "tokenCount": 23884
+        },
+        "cache_write": {
+          "tokenCount": 6226
+        },
+        "output": {
+          "tokenCount": 448
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 4455,
+      "totalNanoAiu": 124169000,
+      "modelMetrics": {
+        "gpt-6-luna": {
+          "requests": {
+            "count": 2,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 30116,
+            "outputTokens": 448,
+            "cacheReadTokens": 23884,
+            "cacheWriteTokens": 6226,
+            "reasoningTokens": 285
+          },
+          "totalNanoAiu": 124169000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 6
+            },
+            "cache_read": {
+              "tokenCount": 23884
+            },
+            "cache_write": {
+              "tokenCount": 6226
+            },
+            "output": {
+              "tokenCount": 448
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "gpt-6-luna",
+      "metrics": {
+        "requests": {
+          "count": 2,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 30116,
+          "outputTokens": 448,
+          "cacheReadTokens": 23884,
+          "cacheWriteTokens": 6226,
+          "reasoningTokens": 285
+        },
+        "totalNanoAiu": 124169000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 6
+          },
+          "cache_read": {
+            "tokenCount": 23884
+          },
+          "cache_write": {
+            "tokenCount": 6226
+          },
+          "output": {
+            "tokenCount": 448
+          }
+        }
+      },
+      "modelDisplayName": "GPT-6 Luna"
+    }
+  ],
+  "currentModel": "gpt-6-luna",
+  "lastCallInputTokens": 15529,
+  "lastCallOutputTokens": 409
+}

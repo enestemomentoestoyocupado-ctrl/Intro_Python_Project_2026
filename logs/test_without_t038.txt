@@ -1,0 +1,169 @@
+=== 2026-12-04T12:41:24+01:00 | 20.74s | exit 0 | model MAI Code 2 Flash ===
+
+--- stdout ---
+ ✗ Shell Look up matching … Permission to run this tool was denied due to the following rules: `url`
+   curl -sG ']8;id=md-17jjqbn;https://services.nvd.nist.gov/rest/json/cves/2.0https://services.nvd.nist.gov/rest/json/cves/2.0]8;;]8;;' --data-urlencode ]8;;
+   'keywordSearch=Axigen WebMail serverName_input' | python3 -m json.tool | head -n 220
+
+- **AV:** Network — the attacker can exploit the vulnerability remotely.
+- **AC:** Low — exploitation requires no uncommon conditions.
+- **PR:** None — no authentication is mentioned.
+- **UI:** Required — a user must interact with the crafted script.
+- **S:** Changed — the XSS can affect resources beyond the vulnerable web application’s security scope.
+- **C:** Low — script execution may expose limited data.
+- **I:** Low — the attack can modify limited user-session or application data.
+- **A:** None — no impact on availability is described.
+
+**CVSS v3.1 Base Score:** 6.1 (Medium)
+
+CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.14 (18s)
+Tokens     ↑ 42.8k (34.8k cached) • ↓ 573 (327 reasoning)
+Resume     copilot --resume=0dd81a6b-d532-432a-ac8a-53b69813dd8e
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 143166000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 7970
+    },
+    "cache_read": {
+      "tokenCount": 34816
+    },
+    "cache_write": {
+      "tokenCount": 0
+    },
+    "output": {
+      "tokenCount": 573
+    }
+  },
+  "totalApiDurationMs": 15580,
+  "sessionStartTime": "2026-12-04T11:41:04.732Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "mai-code-2-flash": {
+      "requests": {
+        "count": 2,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 42786,
+        "outputTokens": 573,
+        "cacheReadTokens": 34816,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 327
+      },
+      "cacheExpiresAt": "2026-12-04T12:11:16.060Z",
+      "totalNanoAiu": 143166000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 7970
+        },
+        "cache_read": {
+          "tokenCount": 34816
+        },
+        "cache_write": {
+          "tokenCount": 0
+        },
+        "output": {
+          "tokenCount": 573
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 15580,
+      "totalNanoAiu": 143166000,
+      "modelMetrics": {
+        "mai-code-2-flash": {
+          "requests": {
+            "count": 2,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 42786,
+            "outputTokens": 573,
+            "cacheReadTokens": 34816,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 327
+          },
+          "totalNanoAiu": 143166000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 7970
+            },
+            "cache_read": {
+              "tokenCount": 34816
+            },
+            "cache_write": {
+              "tokenCount": 0
+            },
+            "output": {
+              "tokenCount": 573
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "mai-code-2-flash",
+      "metrics": {
+        "requests": {
+          "count": 2,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 42786,
+          "outputTokens": 573,
+          "cacheReadTokens": 34816,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 327
+        },
+        "totalNanoAiu": 143166000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 7970
+          },
+          "cache_read": {
+            "tokenCount": 34816
+          },
+          "cache_write": {
+            "tokenCount": 0
+          },
+          "output": {
+            "tokenCount": 573
+          }
+        }
+      },
+      "modelDisplayName": "MAI Code 2 Flash"
+    }
+  ],
+  "currentModel": "mai-code-2-flash",
+  "lastCallInputTokens": 21603,
+  "lastCallOutputTokens": 180
+}

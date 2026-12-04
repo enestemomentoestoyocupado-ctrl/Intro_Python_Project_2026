@@ -1,0 +1,162 @@
+=== 2026-12-04T14:27:38+01:00 | 16.30s | exit 0 | model GPT-6 Luna ===
+
+--- stdout ---
+- **AV:L** — Exploitation requires compiling IR locally.
+- **AC:H** — The issue requires manually crafted IR and is not triggered by regular Vyper code.
+- **PR:N** — No prior privileges are indicated.
+- **UI:R** — A user must compile the crafted IR.
+- **S:U** — The impact is within the compiler’s security authority.
+- **C:L / I:L** — Affected compilation may produce incorrect mapping retrieval behavior, with limited impact.
+- **A:N** — No availability impact is described.
+
+CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.14 (14s)
+Tokens     ↑ 14.6k (9.3k cached, 5.3k written) • ↓ 1.4k (1.2k reasoning)
+Resume     copilot --resume=56017c19-0d07-4bd6-aee0-817b91b94022
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 143130000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 3
+    },
+    "cache_read": {
+      "tokenCount": 9300
+    },
+    "cache_write": {
+      "tokenCount": 5264
+    },
+    "output": {
+      "tokenCount": 1360
+    }
+  },
+  "totalApiDurationMs": 11260,
+  "sessionStartTime": "2026-12-04T13:27:23.230Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "gpt-6-luna": {
+      "requests": {
+        "count": 1,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 14567,
+        "outputTokens": 1360,
+        "cacheReadTokens": 9300,
+        "cacheWriteTokens": 5264,
+        "reasoningTokens": 1214
+      },
+      "cacheExpiresAt": "2026-12-04T13:57:26.754Z",
+      "totalNanoAiu": 143130000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 3
+        },
+        "cache_read": {
+          "tokenCount": 9300
+        },
+        "cache_write": {
+          "tokenCount": 5264
+        },
+        "output": {
+          "tokenCount": 1360
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 11260,
+      "totalNanoAiu": 143130000,
+      "modelMetrics": {
+        "gpt-6-luna": {
+          "requests": {
+            "count": 1,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 14567,
+            "outputTokens": 1360,
+            "cacheReadTokens": 9300,
+            "cacheWriteTokens": 5264,
+            "reasoningTokens": 1214
+          },
+          "totalNanoAiu": 143130000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 3
+            },
+            "cache_read": {
+              "tokenCount": 9300
+            },
+            "cache_write": {
+              "tokenCount": 5264
+            },
+            "output": {
+              "tokenCount": 1360
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "gpt-6-luna",
+      "metrics": {
+        "requests": {
+          "count": 1,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 14567,
+          "outputTokens": 1360,
+          "cacheReadTokens": 9300,
+          "cacheWriteTokens": 5264,
+          "reasoningTokens": 1214
+        },
+        "totalNanoAiu": 143130000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 3
+          },
+          "cache_read": {
+            "tokenCount": 9300
+          },
+          "cache_write": {
+            "tokenCount": 5264
+          },
+          "output": {
+            "tokenCount": 1360
+          }
+        }
+      },
+      "modelDisplayName": "GPT-6 Luna"
+    }
+  ],
+  "currentModel": "gpt-6-luna",
+  "lastCallInputTokens": 14567,
+  "lastCallOutputTokens": 1360
+}

@@ -1,0 +1,163 @@
+=== 2026-12-04T14:33:02+01:00 | 8.56s | exit 0 | model GPT-6 Luna ===
+
+--- stdout ---
+- **AV:N** — Network: exploitable remotely over HTTP.
+- **AC:L** — Low: no special conditions are described.
+- **PR:N** — None: no prior authentication or privileges are specified.
+- **UI:N** — None: the attacker submits the request directly.
+- **S:U** — Unchanged: the affected application and its data are within the same security authority.
+- **C:H / I:H / A:H** — High: SQL injection can potentially expose, alter, or disrupt database data and service.
+
+**CVSS v3.1 Base Score: 9.8 (Critical)**
+
+CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.09 (6s)
+Tokens     ↑ 14.5k (9.3k cached, 5.2k written) • ↓ 381 (220 reasoning)
+Resume     copilot --resume=e41998d8-7d69-428a-8eec-cd7609fbd66d
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 93555000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 3
+    },
+    "cache_read": {
+      "tokenCount": 9300
+    },
+    "cache_write": {
+      "tokenCount": 5214
+    },
+    "output": {
+      "tokenCount": 381
+    }
+  },
+  "totalApiDurationMs": 3427,
+  "sessionStartTime": "2026-12-04T13:32:54.390Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "gpt-6-luna": {
+      "requests": {
+        "count": 1,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 14517,
+        "outputTokens": 381,
+        "cacheReadTokens": 9300,
+        "cacheWriteTokens": 5214,
+        "reasoningTokens": 220
+      },
+      "cacheExpiresAt": "2026-12-04T14:02:57.677Z",
+      "totalNanoAiu": 93555000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 3
+        },
+        "cache_read": {
+          "tokenCount": 9300
+        },
+        "cache_write": {
+          "tokenCount": 5214
+        },
+        "output": {
+          "tokenCount": 381
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 3427,
+      "totalNanoAiu": 93555000,
+      "modelMetrics": {
+        "gpt-6-luna": {
+          "requests": {
+            "count": 1,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 14517,
+            "outputTokens": 381,
+            "cacheReadTokens": 9300,
+            "cacheWriteTokens": 5214,
+            "reasoningTokens": 220
+          },
+          "totalNanoAiu": 93555000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 3
+            },
+            "cache_read": {
+              "tokenCount": 9300
+            },
+            "cache_write": {
+              "tokenCount": 5214
+            },
+            "output": {
+              "tokenCount": 381
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "gpt-6-luna",
+      "metrics": {
+        "requests": {
+          "count": 1,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 14517,
+          "outputTokens": 381,
+          "cacheReadTokens": 9300,
+          "cacheWriteTokens": 5214,
+          "reasoningTokens": 220
+        },
+        "totalNanoAiu": 93555000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 3
+          },
+          "cache_read": {
+            "tokenCount": 9300
+          },
+          "cache_write": {
+            "tokenCount": 5214
+          },
+          "output": {
+            "tokenCount": 381
+          }
+        }
+      },
+      "modelDisplayName": "GPT-6 Luna"
+    }
+  ],
+  "currentModel": "gpt-6-luna",
+  "lastCallInputTokens": 14517,
+  "lastCallOutputTokens": 381
+}

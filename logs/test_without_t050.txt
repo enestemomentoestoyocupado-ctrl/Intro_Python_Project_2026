@@ -1,0 +1,177 @@
+=== 2026-12-04T12:47:37+01:00 | 54.08s | exit 0 | model MAI Code 2 Flash ===
+
+--- stdout ---
+ ✗ Fetching web content https://www.google.com/search?q=%… Permission to access this URL was denied.
+
+ ● Search code (MCP:… {"incomplete_results":false,"items":[{"name":"CVE-2024-22957.md","path":"20...
+
+ ✗ Get file or directory contents  MCP server 'github-mcp-server': failed to resolve git reference:
+   MCP server 'github-mcp-server': failed to resolve git reference: could not resolve ref 
+   "6577d0f301d7423e9d32383d47e68eb75fb" as a branch or a tag
+
+ ✗ Fetching web content https://raw.githubusercontent.com… Permission to access this URL was denied.
+
+ ● Get file or directory contents  successfully downloaded text file (SHA: 6577d0f301d7423e9d32383d4
+
+- **AV: Local (L)** — Requires local file access or user interaction.
+- **AC: Low (L)** — Exploitation requires no special conditions.
+- **PR: None (N)** — No privileges are required.
+- **UI: Required (R)** — The victim must open a crafted file.
+- **S: Unchanged (U)** — Impact remains within the vulnerable component.
+- **C: None (N)** — No confidentiality impact is specified.
+- **I: None (N)** — No integrity impact is specified.
+- **A: High (H)** — The out-of-bounds read may cause a high-impact denial of service.
+
+**CVSS v3.1 Base Score:** 5.5
+
+CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.49 (52s)
+Tokens     ↑ 141.8k (110.6k cached) • ↓ 1.4k (796 reasoning)
+Resume     copilot --resume=fcd7c764-3731-40b9-baa1-e3eb1b72a14e
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 489952000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 31171
+    },
+    "cache_read": {
+      "tokenCount": 110592
+    },
+    "cache_write": {
+      "tokenCount": 0
+    },
+    "output": {
+      "tokenCount": 1353
+    }
+  },
+  "totalApiDurationMs": 42193,
+  "sessionStartTime": "2026-12-04T11:46:44.229Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "mai-code-2-flash": {
+      "requests": {
+        "count": 6,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 141763,
+        "outputTokens": 1353,
+        "cacheReadTokens": 110592,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 796
+      },
+      "cacheExpiresAt": "2026-12-04T12:17:24.717Z",
+      "totalNanoAiu": 489952000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 31171
+        },
+        "cache_read": {
+          "tokenCount": 110592
+        },
+        "cache_write": {
+          "tokenCount": 0
+        },
+        "output": {
+          "tokenCount": 1353
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 42193,
+      "totalNanoAiu": 489952000,
+      "modelMetrics": {
+        "mai-code-2-flash": {
+          "requests": {
+            "count": 6,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 141763,
+            "outputTokens": 1353,
+            "cacheReadTokens": 110592,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 796
+          },
+          "totalNanoAiu": 489952000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 31171
+            },
+            "cache_read": {
+              "tokenCount": 110592
+            },
+            "cache_write": {
+              "tokenCount": 0
+            },
+            "output": {
+              "tokenCount": 1353
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "mai-code-2-flash",
+      "metrics": {
+        "requests": {
+          "count": 6,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 141763,
+          "outputTokens": 1353,
+          "cacheReadTokens": 110592,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 796
+        },
+        "totalNanoAiu": 489952000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 31171
+          },
+          "cache_read": {
+            "tokenCount": 110592
+          },
+          "cache_write": {
+            "tokenCount": 0
+          },
+          "output": {
+            "tokenCount": 1353
+          }
+        }
+      },
+      "modelDisplayName": "MAI Code 2 Flash"
+    }
+  ],
+  "currentModel": "mai-code-2-flash",
+  "lastCallInputTokens": 25307,
+  "lastCallOutputTokens": 487
+}

@@ -1,0 +1,194 @@
+=== 2026-12-04T12:39:19+01:00 | 33.03s | exit 0 | model MAI Code 2 Flash ===
+
+--- stdout ---
+ ✗ Shell  Permission denied because no interactive user response was available. Retry in an interact
+   python3 - <<'PY'
+   import math
+
+   def score(av,ac,pr,ui,s,c,i,a):
+       avv={'N':.85,'A':.62,'L':.55,'P':.2}[av]
+       acv={'L':.77,'H':.44}[ac]
+       prv={('U','N'):.85,('U','L'): .62,('U','H'): .27,('C','N'):.85,('C','L'): .68,('C','H'):
+   .50}[ (s,pr)]
+       uiv={'N':.85,'R':.62}[ui]
+       imp={'N':0,'L':.22,'H':.56}
+       isc=1-(1-imp[c])*(1-imp[i])*(1-imp[a])
+       if s=='U': miss=6.42*isc
+       else: miss=7.52*(isc-.029)-3.25*((isc-.02)**15)
+       exploit=8.22*avv*acv*prv*uiv
+       if isc<=0:return 0
+       if s=='U': base=min(10,miss+exploit)
+       else: base=min(10,1.08*(miss+exploit))
+       return round(base,1)
+
+   vals=[('N','L','L','R','C','L','L','N'),('N','L','L','R','C','H','H','H'),('N','L','L','R','U','L
+   ','L','N'),('N','L','L','R','U','H','H','H'),('N','L','L','N','C','L','L','N')]
+   for v in vals: print(v,score(*v))
+   PY
+   Approval check
+     └ ✗ Denied, no one to approve shell command (python3)
+   Permission denied because no interactive user response was available. Retry in an interactive 
+   session so the user can approve it, or try an alternative that does not require this permission.
+
+- **AV: Network (N)** — The crafted SVG is delivered remotely through the web application.
+- **AC: Low (L)** — Exploitation requires only uploading the file and inducing interaction.
+- **PR: Low (L)** — Requires an authenticated, low-privileged account.
+- **UI: Required (R)** — A victim must interact with or view the crafted SVG.
+- **S: Changed (C)** — The XSS can affect privileged user resources outside the attacker’s security scope.
+- **C: Low (L)** — Limited confidentiality impact is described.
+- **I: Low (L)** — The escalation may enable limited unauthorized modification.
+- **A: None (N)** — No availability impact is identified.
+
+**Base Score: 5.4**
+
+CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.27 (31s)
+Tokens     ↑ 43.2k (27.6k cached) • ↓ 1.6k (1.0k reasoning)
+Resume     copilot --resume=a8417c4f-86b6-4c1e-9ff9-e881b338f113
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 265698000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 15555
+    },
+    "cache_read": {
+      "tokenCount": 27648
+    },
+    "cache_write": {
+      "tokenCount": 0
+    },
+    "output": {
+      "tokenCount": 1650
+    }
+  },
+  "totalApiDurationMs": 27458,
+  "sessionStartTime": "2026-12-04T11:38:47.282Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "mai-code-2-flash": {
+      "requests": {
+        "count": 2,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 43203,
+        "outputTokens": 1650,
+        "cacheReadTokens": 27648,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 1027
+      },
+      "cacheExpiresAt": "2026-12-04T12:09:03.405Z",
+      "totalNanoAiu": 265698000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 15555
+        },
+        "cache_read": {
+          "tokenCount": 27648
+        },
+        "cache_write": {
+          "tokenCount": 0
+        },
+        "output": {
+          "tokenCount": 1650
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 27458,
+      "totalNanoAiu": 265698000,
+      "modelMetrics": {
+        "mai-code-2-flash": {
+          "requests": {
+            "count": 2,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 43203,
+            "outputTokens": 1650,
+            "cacheReadTokens": 27648,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 1027
+          },
+          "totalNanoAiu": 265698000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 15555
+            },
+            "cache_read": {
+              "tokenCount": 27648
+            },
+            "cache_write": {
+              "tokenCount": 0
+            },
+            "output": {
+              "tokenCount": 1650
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "mai-code-2-flash",
+      "metrics": {
+        "requests": {
+          "count": 2,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 43203,
+          "outputTokens": 1650,
+          "cacheReadTokens": 27648,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 1027
+        },
+        "totalNanoAiu": 265698000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 15555
+          },
+          "cache_read": {
+            "tokenCount": 27648
+          },
+          "cache_write": {
+            "tokenCount": 0
+          },
+          "output": {
+            "tokenCount": 1650
+          }
+        }
+      },
+      "modelDisplayName": "MAI Code 2 Flash"
+    }
+  ],
+  "currentModel": "mai-code-2-flash",
+  "lastCallInputTokens": 22010,
+  "lastCallOutputTokens": 876
+}

@@ -1,0 +1,158 @@
+=== 2026-12-04T14:49:07+01:00 | 11.64s | exit 0 | model GPT-6 Luna ===
+
+--- stdout ---
+ ● skill(cvss-v3-1-severity)
+
+A valid JWT is required, so **PR:L**; the flaw is exploitable through the platform’s network endpoints (**AV:N**) without special conditions (**AC:L**) or another user’s action (**UI:N**). The impact appears limited to the same platform’s authority (**S:U**). Because the description does not specify the endpoints’ effects, I assume over-scoped calls could expose or modify limited data (**C:L, I:L**) but do not disrupt service (**A:N**). Base score: **6.5 (Medium)**.
+
+CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.14 (9s)
+Tokens     ↑ 30.1k (23.9k cached, 6.2k written) • ↓ 679 (510 reasoning)
+Resume     copilot --resume=345fa791-b88e-4ea2-b5a2-393854e368d6
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 135927000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 6
+    },
+    "cache_read": {
+      "tokenCount": 23892
+    },
+    "cache_write": {
+      "tokenCount": 6242
+    },
+    "output": {
+      "tokenCount": 679
+    }
+  },
+  "totalApiDurationMs": 5987,
+  "sessionStartTime": "2026-12-04T13:48:57.752Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "gpt-6-luna": {
+      "requests": {
+        "count": 2,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 30140,
+        "outputTokens": 679,
+        "cacheReadTokens": 23892,
+        "cacheWriteTokens": 6242,
+        "reasoningTokens": 510
+      },
+      "cacheExpiresAt": "2026-12-04T14:19:02.014Z",
+      "totalNanoAiu": 135927000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 6
+        },
+        "cache_read": {
+          "tokenCount": 23892
+        },
+        "cache_write": {
+          "tokenCount": 6242
+        },
+        "output": {
+          "tokenCount": 679
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 5987,
+      "totalNanoAiu": 135927000,
+      "modelMetrics": {
+        "gpt-6-luna": {
+          "requests": {
+            "count": 2,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 30140,
+            "outputTokens": 679,
+            "cacheReadTokens": 23892,
+            "cacheWriteTokens": 6242,
+            "reasoningTokens": 510
+          },
+          "totalNanoAiu": 135927000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 6
+            },
+            "cache_read": {
+              "tokenCount": 23892
+            },
+            "cache_write": {
+              "tokenCount": 6242
+            },
+            "output": {
+              "tokenCount": 679
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "gpt-6-luna",
+      "metrics": {
+        "requests": {
+          "count": 2,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 30140,
+          "outputTokens": 679,
+          "cacheReadTokens": 23892,
+          "cacheWriteTokens": 6242,
+          "reasoningTokens": 510
+        },
+        "totalNanoAiu": 135927000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 6
+          },
+          "cache_read": {
+            "tokenCount": 23892
+          },
+          "cache_write": {
+            "tokenCount": 6242
+          },
+          "output": {
+            "tokenCount": 679
+          }
+        }
+      },
+      "modelDisplayName": "GPT-6 Luna"
+    }
+  ],
+  "currentModel": "gpt-6-luna",
+  "lastCallInputTokens": 15545,
+  "lastCallOutputTokens": 632
+}

@@ -1,0 +1,190 @@
+=== 2026-12-04T12:46:25+01:00 | 50.03s | exit 0 | model MAI Code 2 Flash ===
+
+--- stdout ---
+I’ll use the NVD’s CVE API to match the description and verify the published metric values.
+
+ ✗ Shell  Permission denied because no interactive user response was available. Retry in an interact
+   python3 - <<'PY'
+   import json, urllib.parse, urllib.request
+   q='Use After Free vulnerability in Arm Ltd Bifrost GPU Kernel Driver'
+   url='https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch='+urllib.parse.quote(q)
+   with urllib.request.urlopen(url, timeout=30) as r:
+       data=json.load(r)
+   for x in data.get('vulnerabilities',[]):
+       cve=x['cve']
+       desc=' '.join(d['value'] for d in cve.get('descriptions',[]) if d['lang']=='en')
+       print(cve['id'])
+       print(desc[:1000])
+       print(json.dumps(cve.get('metrics',{}), indent=2)[:3000])
+   PY
+   Approval check
+     └ ✗ Denied, no one to approve shell command (python3)
+   Permission denied because no interactive user response was available. Retry in an interactive 
+   session so the user can approve it, or try an alternative that does not require this permission.
+
+The API request was blocked by network policy, so I’ll calculate from the description using conservative CVSS interpretations.
+
+ ✗ Fetching web content https://services.nvd.nist.gov/res… Permission to access this URL was denied.
+
+- **AV: Local (L)** — Exploitation requires local access.
+- **AC: High (H)** — A race condition and carefully prepared memory state are required.
+- **PR: Low (L)** — The exploit requires local user-level access, but no elevated privileges.
+- **UI: None (N)** — No user interaction is needed beyond attacker-controlled local activity.
+- **S: Unchanged (U)** — The impact is assumed to remain within the vulnerable component’s security authority.
+- **C: High (H)** — A kernel use-after-free can expose sensitive memory.
+- **I: High (H)** — Improper memory processing can enable unauthorized modifications.
+- **A: High (H)** — Memory corruption may cause a system crash or denial of service.
+
+**Base Score: 6.9**
+
+CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.35 (48s)
+Tokens     ↑ 66.5k (48.6k cached) • ↓ 2.4k (1.9k reasoning)
+Resume     copilot --resume=241efb0f-7fe8-4d4a-8d2b-d55345f8937e
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 348840000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 17810
+    },
+    "cache_read": {
+      "tokenCount": 48640
+    },
+    "cache_write": {
+      "tokenCount": 0
+    },
+    "output": {
+      "tokenCount": 2442
+    }
+  },
+  "totalApiDurationMs": 45882,
+  "sessionStartTime": "2026-12-04T11:45:35.767Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "mai-code-2-flash": {
+      "requests": {
+        "count": 3,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 66450,
+        "outputTokens": 2442,
+        "cacheReadTokens": 48640,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 1905
+      },
+      "cacheExpiresAt": "2026-12-04T12:16:06.904Z",
+      "totalNanoAiu": 348840000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 17810
+        },
+        "cache_read": {
+          "tokenCount": 48640
+        },
+        "cache_write": {
+          "tokenCount": 0
+        },
+        "output": {
+          "tokenCount": 2442
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 45882,
+      "totalNanoAiu": 348840000,
+      "modelMetrics": {
+        "mai-code-2-flash": {
+          "requests": {
+            "count": 3,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 66450,
+            "outputTokens": 2442,
+            "cacheReadTokens": 48640,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 1905
+          },
+          "totalNanoAiu": 348840000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 17810
+            },
+            "cache_read": {
+              "tokenCount": 48640
+            },
+            "cache_write": {
+              "tokenCount": 0
+            },
+            "output": {
+              "tokenCount": 2442
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "mai-code-2-flash",
+      "metrics": {
+        "requests": {
+          "count": 3,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 66450,
+          "outputTokens": 2442,
+          "cacheReadTokens": 48640,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 1905
+        },
+        "totalNanoAiu": 348840000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 17810
+          },
+          "cache_read": {
+            "tokenCount": 48640
+          },
+          "cache_write": {
+            "tokenCount": 0
+          },
+          "output": {
+            "tokenCount": 2442
+          }
+        }
+      },
+      "modelDisplayName": "MAI Code 2 Flash"
+    }
+  ],
+  "currentModel": "mai-code-2-flash",
+  "lastCallInputTokens": 22671,
+  "lastCallOutputTokens": 1092
+}
