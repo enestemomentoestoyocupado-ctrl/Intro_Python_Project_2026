@@ -1,0 +1,163 @@
+=== 2026-12-04T14:29:45+01:00 | 8.91s | exit 0 | model GPT-6 Luna ===
+
+--- stdout ---
+- **AV:N** — A network attacker can sniff the unencrypted HTTP traffic.
+- **AC:L** — No unusual conditions are described beyond the service using plain-text HTTP.
+- **PR:N** — No account or privileges are needed to observe the traffic.
+- **UI:N** — No user action is required.
+- **S:U** — The impact is limited to the Kylin service’s security authority.
+- **C:H** — The exposed configuration may contain credentials.
+- **I:N** — No data modification is described.
+- **A:N** — No availability impact is described.
+
+CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.09 (7s)
+Tokens     ↑ 14.6k (9.3k cached, 5.3k written) • ↓ 370 (215 reasoning)
+Resume     copilot --resume=477d4611-0267-4a66-a134-5e97bbdb0827
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 94167500,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 3
+    },
+    "cache_read": {
+      "tokenCount": 9300
+    },
+    "cache_write": {
+      "tokenCount": 5307
+    },
+    "output": {
+      "tokenCount": 370
+    }
+  },
+  "totalApiDurationMs": 3584,
+  "sessionStartTime": "2026-12-04T13:29:37.695Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "gpt-6-luna": {
+      "requests": {
+        "count": 1,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 14610,
+        "outputTokens": 370,
+        "cacheReadTokens": 9300,
+        "cacheWriteTokens": 5307,
+        "reasoningTokens": 215
+      },
+      "cacheExpiresAt": "2026-12-04T13:59:41.349Z",
+      "totalNanoAiu": 94167500,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 3
+        },
+        "cache_read": {
+          "tokenCount": 9300
+        },
+        "cache_write": {
+          "tokenCount": 5307
+        },
+        "output": {
+          "tokenCount": 370
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 3584,
+      "totalNanoAiu": 94167500,
+      "modelMetrics": {
+        "gpt-6-luna": {
+          "requests": {
+            "count": 1,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 14610,
+            "outputTokens": 370,
+            "cacheReadTokens": 9300,
+            "cacheWriteTokens": 5307,
+            "reasoningTokens": 215
+          },
+          "totalNanoAiu": 94167500,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 3
+            },
+            "cache_read": {
+              "tokenCount": 9300
+            },
+            "cache_write": {
+              "tokenCount": 5307
+            },
+            "output": {
+              "tokenCount": 370
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "gpt-6-luna",
+      "metrics": {
+        "requests": {
+          "count": 1,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 14610,
+          "outputTokens": 370,
+          "cacheReadTokens": 9300,
+          "cacheWriteTokens": 5307,
+          "reasoningTokens": 215
+        },
+        "totalNanoAiu": 94167500,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 3
+          },
+          "cache_read": {
+            "tokenCount": 9300
+          },
+          "cache_write": {
+            "tokenCount": 5307
+          },
+          "output": {
+            "tokenCount": 370
+          }
+        }
+      },
+      "modelDisplayName": "GPT-6 Luna"
+    }
+  ],
+  "currentModel": "gpt-6-luna",
+  "lastCallInputTokens": 14610,
+  "lastCallOutputTokens": 370
+}

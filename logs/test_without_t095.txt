@@ -1,0 +1,38 @@
+=== 2026-12-04T14:38:57+01:00 | 300.06s | exit 124 | model unknown ===
+
+--- stdout ---
+I’m mapping the exploit path to the CVSS base metrics, then scoring the resulting vector.
+
+ ✗ Shell  Permission denied because no interactive user response was available. Retry in an interact
+   python3 - <<'PY'
+   import requests
+   url=']8;id=md-17jjqbn;https://services.nvd.nist.gov/rest/json/cves/2.0https://services.nvd.nist.gov/rest/json/cves/2.0]8;;]8;;']8;;
+   r=requests.get(url,params={'keywordSearch':'Moby classic builder cache poisoning FROM scratch
+   HEALTHCHECK ONBUILD'},timeout=30)
+   print(r.status_code)
+   for v in r.json().get('vulnerabilities',[]):
+    c=v['cve']
+    print(c['id'])
+    print(c.get('descriptions',[{}])[0].get('value',''))
+    print(c.get('metrics',{}).keys())
+    print(c.get('metrics',{}))
+   PY
+   Approval check
+     └ ✗ Denied, no one to approve shell command (python3)
+   Permission denied because no interactive user response was available. Retry in an interactive 
+   session so the user can approve it, or try an alternative that does not require this permission.
+
+ ✗ Fetching web content https://cveawg.mitre.org/api/cve/… Permission to access this URL was denied.
+
+ ● Search issues (MCP: github-mcp-server) ·… {"incomplete_results":false,"items":[],"total_count":0}
+
+ ● Search code (MCP: github-mcp-server) · "… {"incomplete_results":false,"items":[],"total_count":0}
+
+ ● Search repositories  {"incomplete_results":false,"items":[{"archived":false,"created_at":"2013-0.
+
+
+--- stderr ---
+(empty)
+
+--- usage JSON ---
+(empty)

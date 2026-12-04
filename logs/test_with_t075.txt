@@ -1,0 +1,160 @@
+=== 2026-12-04T14:44:22+01:00 | 10.85s | exit 0 | model GPT-6 Luna ===
+
+--- stdout ---
+ ● skill(cvss-v3-1-severity)
+
+**Base score: 5.0 (Medium).** The attacker reaches AppSync remotely, needs high privileges beforehand, and no user action or special attack condition is described. The impact is limited to disclosure of credentials; no integrity or availability impact is stated. I treat the resulting access as remaining within the same security authority, so Scope is Unchanged.
+
+AV:N, AC:L, PR:H, UI:N, S:U, C:H, I:N, A:N
+
+CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N
+
+
+--- stderr ---
+
+
+Changes    +0 -0
+AI Credits 0.13 (9s)
+Tokens     ↑ 30.2k (23.9k cached, 6.3k written) • ↓ 531 (377 reasoning)
+Resume     copilot --resume=6ac06bf6-5f2f-4756-b09a-af6efed21975
+
+--- usage JSON ---
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 129018000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 6
+    },
+    "cache_read": {
+      "tokenCount": 23933
+    },
+    "cache_write": {
+      "tokenCount": 6278
+    },
+    "output": {
+      "tokenCount": 531
+    }
+  },
+  "totalApiDurationMs": 6307,
+  "sessionStartTime": "2026-12-04T13:44:12.182Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "gpt-6-luna": {
+      "requests": {
+        "count": 2,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 30217,
+        "outputTokens": 531,
+        "cacheReadTokens": 23933,
+        "cacheWriteTokens": 6278,
+        "reasoningTokens": 377
+      },
+      "cacheExpiresAt": "2026-12-04T14:14:16.890Z",
+      "totalNanoAiu": 129018000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 6
+        },
+        "cache_read": {
+          "tokenCount": 23933
+        },
+        "cache_write": {
+          "tokenCount": 6278
+        },
+        "output": {
+          "tokenCount": 531
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 6307,
+      "totalNanoAiu": 129018000,
+      "modelMetrics": {
+        "gpt-6-luna": {
+          "requests": {
+            "count": 2,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 30217,
+            "outputTokens": 531,
+            "cacheReadTokens": 23933,
+            "cacheWriteTokens": 6278,
+            "reasoningTokens": 377
+          },
+          "totalNanoAiu": 129018000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 6
+            },
+            "cache_read": {
+              "tokenCount": 23933
+            },
+            "cache_write": {
+              "tokenCount": 6278
+            },
+            "output": {
+              "tokenCount": 531
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "gpt-6-luna",
+      "metrics": {
+        "requests": {
+          "count": 2,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 30217,
+          "outputTokens": 531,
+          "cacheReadTokens": 23933,
+          "cacheWriteTokens": 6278,
+          "reasoningTokens": 377
+        },
+        "totalNanoAiu": 129018000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 6
+          },
+          "cache_read": {
+            "tokenCount": 23933
+          },
+          "cache_write": {
+            "tokenCount": 6278
+          },
+          "output": {
+            "tokenCount": 531
+          }
+        }
+      },
+      "modelDisplayName": "GPT-6 Luna"
+    }
+  ],
+  "currentModel": "gpt-6-luna",
+  "lastCallInputTokens": 15581,
+  "lastCallOutputTokens": 489
+}
